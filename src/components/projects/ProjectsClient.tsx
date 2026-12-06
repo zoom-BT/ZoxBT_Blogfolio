@@ -103,7 +103,11 @@ export default function ProjectsClient({ projects, locale }: { projects: Project
                   ) : (
                   <div className="card group flex h-full flex-col overflow-hidden p-0">
                     <Link href={`/${locale}/projects/${project.slug}`} className="block flex-1">
-                      {/* Image placeholder */}
+                      {project.teaser ? (
+                        <div className="h-44 w-full overflow-hidden border-b border-[var(--card-border)]">
+                          <img src={project.teaser} alt="" className="h-full w-full object-cover object-top" />
+                        </div>
+                      ) : (
                       <div className="h-40 flex items-center justify-center border-b border-[var(--card-border)] bg-[var(--bg-secondary)]">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -122,6 +126,7 @@ export default function ProjectsClient({ projects, locale }: { projects: Project
                           <polyline points="21 15 16 10 5 21" />
                         </svg>
                       </div>
+                      )}
                       <div className="p-6">
                         <div className="mb-3 flex items-center gap-2">
                           <span className="tag">

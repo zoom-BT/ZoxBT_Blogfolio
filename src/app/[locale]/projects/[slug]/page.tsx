@@ -72,6 +72,13 @@ export default async function ProjectPage({
             {project.title}
           </h1>
           <p className="mt-4 text-lg text-[var(--text-secondary)]">{project.excerpt}</p>
+          {project.teaser && (
+            <img
+              src={project.teaser}
+              alt={project.title}
+              className="mt-8 w-full rounded-lg border border-[var(--border-light)] bg-[var(--bg-primary)] object-contain"
+            />
+          )}
           <div className="mt-6 flex flex-wrap gap-3">
             {project.github_url && (
               <a
