@@ -1,0 +1,27 @@
+---
+title: "T-Grokk: dynamic label noise and grokking"
+excerpt: "I corrupt labels again at every training step. At 50% dynamic noise, the MLP still reaches 100% test accuracy in 600 steps. This study is not published."
+date: 2026-02-04
+category: ml
+featured: true
+status: completed
+tags:
+  - Grokking
+  - Label noise
+  - PyTorch
+technologies:
+  - PyTorch
+  - Python
+github_url: "https://github.com/zoom-BT/T_Grokk"
+demo_url: "https://www.kaggle.com/code/balbinotchoutzine/t-grokk"
+---
+
+I built a training setup where each label is corrupted again at every step, with probability τ. The task is modular addition with p = 97. The model is a one-hidden-layer MLP of width 128, trained with AdamW, learning rate 1e-3, weight decay 1.0, and a 50/50 split. Pascal Tikeng supervised the study.
+
+Most grokking experiments corrupt labels once, before training. The wrong label stays fixed, so the network can memorize it. A label that changes every step is a poor thing to memorize. The pressure goes toward the rule instead.
+
+At τ = 0.5, dynamic noise reaches **100% test accuracy**, with generalization time t_gen = **600 steps** (`results/summary_table.csv`). At the same noise level, static corruption reaches 95.6% test accuracy, and `results/static_vs_dynamic_comparison.csv` records no generalization time (t_gen = N/A). The README summarizes that row as +4.4 points and 33 times faster. I am not publishing this. It is not on arXiv, and it has no venue.
+
+Stack: PyTorch, Python.
+
+Repo: [github.com/zoom-BT/T_Grokk](https://github.com/zoom-BT/T_Grokk). Notebook: [t-grokk on Kaggle](https://www.kaggle.com/code/balbinotchoutzine/t-grokk).

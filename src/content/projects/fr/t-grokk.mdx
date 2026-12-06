@@ -1,0 +1,27 @@
+---
+title: "T-Grokk : bruit dynamique et grokking"
+excerpt: "Je recorromps les labels à chaque pas d'entraînement. À 50 % de bruit dynamique, le MLP atteint encore 100 % de test en 600 pas. Cette étude n'est pas publiée."
+date: 2026-02-04
+category: ml
+featured: true
+status: completed
+tags:
+  - Grokking
+  - Bruit de labels
+  - PyTorch
+technologies:
+  - PyTorch
+  - Python
+github_url: "https://github.com/zoom-BT/T_Grokk"
+demo_url: "https://www.kaggle.com/code/balbinotchoutzine/t-grokk"
+---
+
+J'ai mis en place un entraînement où chaque label est à nouveau corrompu à chaque pas, avec une probabilité τ. La tâche est l'addition modulaire, p = 97. Le modèle est un MLP à une couche cachée de largeur 128, entraîné avec AdamW, un taux d'apprentissage de 1e-3, un weight decay de 1.0, et un split 50/50. Pascal Tikeng a encadré l'étude.
+
+La plupart des expériences de grokking corrompent les labels une fois, avant l'entraînement. Le mauvais label reste fixe, donc le réseau peut le mémoriser. Un label qui change à chaque pas se mémorise mal. La pression se déplace vers la règle.
+
+À τ = 0.5, le bruit dynamique atteint **100 % d'accuracy en test**, avec un temps de généralisation t_gen = **600 pas** (`results/summary_table.csv`). Au même niveau de bruit, la corruption statique atteint 95.6 % en test, et `results/static_vs_dynamic_comparison.csv` ne donne pas de temps de généralisation (t_gen = N/A). Le README résume cette ligne par +4.4 points et 33 fois plus rapide. Je ne publie pas ce travail. Il n'est pas sur arXiv, et il n'a pas de venue.
+
+Stack : PyTorch, Python.
+
+Dépôt : [github.com/zoom-BT/T_Grokk](https://github.com/zoom-BT/T_Grokk). Notebook : [t-grokk sur Kaggle](https://www.kaggle.com/code/balbinotchoutzine/t-grokk).

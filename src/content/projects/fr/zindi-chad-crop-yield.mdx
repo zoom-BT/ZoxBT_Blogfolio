@@ -1,0 +1,33 @@
+---
+title: "Rendements agricoles au Tchad"
+excerpt: "Je prédis Rendement_kg_ha par province, culture et campagne, avec les seuls fichiers Zindi. wMAPE public 0.19848. wMAPE privé 0.225758596."
+date: 2026-08-15
+category: competition
+featured: true
+status: completed
+tags:
+  - Zindi
+  - Télédétection
+  - LightGBM
+  - Séries temporelles
+technologies:
+  - LightGBM
+  - CatBoost
+  - XGBoost
+  - scikit-learn
+github_url: "https://github.com/zoom-BT/zindi-chad-crop-yield"
+---
+
+J'ai construit un modèle de rendement pour le Tchad qui n'utilise que les fichiers fournis par l'organisateur. La cible est `Rendement_kg_ha`, une valeur par province, culture et campagne, pour le challenge du Chad Institute of Algorithms sur Zindi. Je l'ai soumis sous le pseudo Zoom387.
+
+Les années de test ont des indicateurs de climat et de végétation, pas la superficie ni la production. Le fonio et la province de l'Ennedi Est n'apparaissent jamais dans l'entraînement. La métrique est le wMAPE : se tromper sur une grande exploitation coûte plus cher que la même erreur sur une petite parcelle. Les données externes étaient interdites : pas de FAO, de NASA POWER, ni de FAOSTAT.
+
+L'entraînement porte sur environ 1872 lignes de `train.csv`. Les features viennent des lags de rendement, des stats glissantes, des agrégats par province et par culture, des anomalies climatiques, et de proxys pour les cas sans historique. Le fonio emprunte au mil et au sorgho. L'Ennedi Est emprunte aux provinces sahéliennes voisines (Kanem, Barh El Ghazal, Wadi Fira, Batha). La cible est `log1p(rendement)`, avec des poids `log1p(superficie)`.
+
+Cinq modèles d'arbres (LightGBM, CatBoost, XGBoost, HistGradientBoosting, ExtraTrees) passent par un stacker Ridge sur les prédictions out-of-fold, puis par une calibration par culture. L'inférence est séquentielle. Je prédis 2024, je réinjecte ces prédictions dans l'historique, puis je prédis 2025. Le fichier soumis est la médiane, ligne à ligne, des graines 7, 456 et 789. Reconstruire ce fichier depuis les graines archivées prend moins de 5 secondes et colle au fichier envoyé, avec un écart absolu max de 0.
+
+wMAPE public : **0.19848** (3e). wMAPE privé : **0.225758596** (1er sur 27). Soumission `v16_3`, id `e3vJYTzM`, le 15 août 2026. Deux idées plus simples ont fait moins bien sur le public : une réécriture time-safe des features, environ 0.287, et un modèle par catégorie de culture, environ 0.299.
+
+Stack : Python, LightGBM, CatBoost, XGBoost, scikit-learn, pandas. La reproduction exacte tourne sur CPU.
+
+Dépôt : [github.com/zoom-BT/zindi-chad-crop-yield](https://github.com/zoom-BT/zindi-chad-crop-yield). Le score public, le rang 1 au privé, le nombre de lignes et les deux ablations sont dans `SOLUTION.md`. Le score privé 0.225758596 (1er sur 27) est le chiffre du leaderboard privé pour Zoom387.

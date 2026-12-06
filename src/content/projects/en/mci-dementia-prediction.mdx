@@ -1,0 +1,37 @@
+---
+title: "MCI to dementia: a plan, not a cohort score"
+excerpt: "At UMMISCO I reviewed 14 papers and wrote a leakage-resistant analysis plan for NACC, ADNI, and Framingham. I had no DUA, so I did not train on those cohorts."
+date: 2026-09-24
+category: ml
+featured: true
+status: in-progress
+tags:
+  - MCI
+  - NACC
+  - ADNI
+  - Analysis plan
+technologies:
+  - Python
+  - FastAPI
+  - Next.js
+github_url: "https://github.com/zoom-BT/lumenscreen-oasis-research-intern"
+report_url: "https://github.com/zoom-BT/lumenscreen-oasis-research-intern/blob/main/Rapport_stage_4GI.md"
+---
+
+I wrote a literature review and an analysis plan for predicting conversion from mild cognitive impairment to dementia. I did not train a conversion model on NACC, ADNI, or Framingham.
+
+The internship ran at UMMISCO from 24 July to 24 September 2026. Pr Norbert Tsopze supervised it. Dr Bernard Fongang (AI-BOND, UT Health San Antonio) and Pr Paulin Melatagia Yonta co-supervised. The assigned question is 2-year and 5-year conversion risk on those three cohorts.
+
+The individual files sit behind a data use agreement. I did not get access. The report has no headcount and no AUC on NACC, ADNI, or Framingham.
+
+The review covers a corpus of 14 papers, which the report names as such, plus the readings the supervisors assigned. The plan was fixed before any individual data. It uses one row per participant at the index visit, keeps incomplete profiles, specifies late fusion, and locks external-validation rotations, calibration, decision curves, and fairness checks in advance. It also has to name the smallest data package that would still be useful.
+
+One figure from that reading, not from a model I trained: Xia et al. (2025) report that 66.7% of multimodal conversion models are built on ADNI and that 10.1% are externally validated.
+
+I also built Lumenscreen, a teaching demo (FastAPI and Next.js) on the public OASIS-2 tables. It is not a medical device. It is not a result on NACC, ADNI, or Framingham.
+
+Stack: the deliverable is the written plan. Lumenscreen adds Python, FastAPI, and Next.js.
+
+Report: [Rapport_stage_4GI.md](https://github.com/zoom-BT/lumenscreen-oasis-research-intern/blob/main/Rapport_stage_4GI.md).
+
+Repo: [github.com/zoom-BT/lumenscreen-oasis-research-intern](https://github.com/zoom-BT/lumenscreen-oasis-research-intern).

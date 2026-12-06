@@ -28,7 +28,7 @@ export function getCategoryLabel(category: string, locale: string = 'fr'): strin
     nlp: { fr: 'NLP', en: 'NLP' },
     ml: { fr: 'Machine Learning', en: 'Machine Learning' },
     web: { fr: 'Web', en: 'Web' },
-    competition: { fr: 'Competition', en: 'Competition' },
+    competition: { fr: 'Compétition', en: 'Competition' },
   };
   return labels[category]?.[locale] || category;
 }

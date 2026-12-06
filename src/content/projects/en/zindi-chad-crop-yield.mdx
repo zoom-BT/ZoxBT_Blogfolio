@@ -1,0 +1,33 @@
+---
+title: "Chad crop yields from satellite history"
+excerpt: "I predict Rendement_kg_ha by province, crop, and campaign, using only the Zindi files. Public wMAPE 0.19848. Private wMAPE 0.225758596."
+date: 2026-08-15
+category: competition
+featured: true
+status: completed
+tags:
+  - Zindi
+  - Remote sensing
+  - LightGBM
+  - Time series
+technologies:
+  - LightGBM
+  - CatBoost
+  - XGBoost
+  - scikit-learn
+github_url: "https://github.com/zoom-BT/zindi-chad-crop-yield"
+---
+
+I built a yield model for Chad that uses only the files the host provided. The target is `Rendement_kg_ha`, one value per province, crop, and campaign, for the Chad Institute of Algorithms challenge on Zindi. I submitted it as Zoom387.
+
+The test years have climate and vegetation indicators, not area or production. Fonio and the province Ennedi Est never appear in training. The metric is wMAPE, so an error on a large farm costs more than the same error on a small plot. External data was forbidden: no FAO, NASA POWER, or FAOSTAT.
+
+Training uses about 1872 rows from `train.csv`. Features are yield lags, rolling stats, province and crop aggregates, climate anomalies, and cold-start proxies. Fonio borrows from millet and sorghum. Ennedi Est borrows from neighboring Sahel provinces (Kanem, Barh El Ghazal, Wadi Fira, Batha). The target is `log1p(yield)`, with sample weights `log1p(area)`.
+
+Five tree models (LightGBM, CatBoost, XGBoost, HistGradientBoosting, ExtraTrees) go through a Ridge stacker on out-of-fold predictions, then a per-crop calibration. Inference is sequential. I predict 2024, feed those predictions back as history, then predict 2025. The submitted file is the row-wise median of seeds 7, 456, and 789. Rebuilding that file from the archived seeds takes under 5 seconds and matches the upload with max absolute difference 0.
+
+Public wMAPE: **0.19848** (3rd). Private wMAPE: **0.225758596** (1st of 27). Submission `v16_3`, id `e3vJYTzM`, 15 August 2026. Two simpler ideas did worse on the public board: a time-safe rewrite of the features, about 0.287, and one model per crop category, about 0.299.
+
+Stack: Python, LightGBM, CatBoost, XGBoost, scikit-learn, pandas. Exact reproduction is CPU only.
+
+Repo: [github.com/zoom-BT/zindi-chad-crop-yield](https://github.com/zoom-BT/zindi-chad-crop-yield). Public score, rank 1 on the private board, row count, and the two ablations are in `SOLUTION.md`. The private score 0.225758596 (1st of 27) is the private leaderboard figure for Zoom387.

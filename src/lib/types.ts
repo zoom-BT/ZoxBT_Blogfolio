@@ -10,6 +10,7 @@ export interface Project {
   technologies: string[];
   github_url?: string;
   demo_url?: string;
+  report_url?: string;
   teaser?: string;
   content: string;
   readingTime: string;

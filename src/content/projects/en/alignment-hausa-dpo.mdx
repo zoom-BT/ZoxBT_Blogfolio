@@ -1,0 +1,34 @@
+---
+title: "Continued pretraining and alignment in Hausa"
+excerpt: "I ran the same SFT then DPO pipeline on Qwen3.5-4B-Base and on AfriqueQwen. On 183 uncontaminated Hausa questions, both raw models score 0.3716."
+date: 2026-09-21
+category: nlp
+featured: true
+status: completed
+tags:
+  - Alignment
+  - DPO
+  - QLoRA
+  - Hausa
+technologies:
+  - PyTorch
+  - TRL
+  - PEFT
+  - QLoRA
+github_url: "https://github.com/zoom-BT/llm-alignment-internship"
+report_url: "https://github.com/zoom-BT/llm-alignment-internship/blob/main/03_Experiments/Resultats_E4.md"
+---
+
+I ran the same SFT then DPO pipeline on two backbones: Qwen3.5-4B-Base, and AfriqueQwen3.5-4B-50Langs. The second is a base checkpoint continued-pretrained on 35.5 billion tokens of African-language text. One variable changes. The recipe does not.
+
+The internship ran remotely from 27 July to 21 September 2026, supervised by Pascal Junior Tikeng Notsawo (Mila, Université de Montréal). Training used QLoRA on Kaggle GPUs. Evaluation is in Hausa, on three axes (helpful, honest, harmless), with no LLM judge. Scores come from log-likelihood and paired tests.
+
+On Uhura-TruthfulQA, 183 questions remain after I drop contaminated items. Both raw models score **0.3716**. Continued pretraining does not move truthfulness. I found the leak before treating the full set as unseen: 625 of 808 evaluation questions (77%) also sit in the generation split used for DPO.
+
+On AfriHate, in macro F1, the two arms start indistinguishable. Alignment then pushes them in opposite directions. The interaction is **+0.0405** on seed 42 and **+0.0358** on seed 43 (activity report, 10 September 2026). Aligning the plain base model hurts moderation. Aligning the continued-pretrained model helps it. These figures cover two seeds. This is not a published paper.
+
+Stack: Python, PyTorch, TRL, PEFT, QLoRA, Qwen3.5-4B, Kaggle.
+
+Repo: [github.com/zoom-BT/llm-alignment-internship](https://github.com/zoom-BT/llm-alignment-internship).
+
+Results: [Resultats_E4.md](https://github.com/zoom-BT/llm-alignment-internship/blob/main/03_Experiments/Resultats_E4.md) and the [10 September 2026 activity report](https://github.com/zoom-BT/llm-alignment-internship/blob/main/04_Weekly_Reports/Rapport_Activite_2026-09-10.md). The token count is in [Semaine5_Synthese_Supervision.md](https://github.com/zoom-BT/llm-alignment-internship/blob/main/04_Weekly_Reports/Semaine5_Synthese_Supervision.md).
