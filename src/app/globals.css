@@ -366,6 +366,26 @@ h3 {
   display: block;
 }
 
+/* Floated polaroids set float, frame, and rotation inline.
+   Stack them full width once the column is too narrow to wrap text. */
+@media (max-width: 767px) {
+  .prose img[style*="float"] {
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 1.25rem 0 !important;
+    transform: none !important;
+    display: block !important;
+  }
+}
+
+.prose::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
 .prose hr {
   border: none;
   border-top: 1px solid var(--border-light);
