@@ -1,0 +1,144 @@
+---
+title: "Douzième, en remontant"
+date: 2026-12-06
+categories:
+  - Compétitions
+  - Machine Learning
+tags:
+  - Zindi
+  - CMU
+  - validation croisée
+  - TabPFN
+  - LightGBM
+  - santé
+  - climat
+teaser: /images/blog/zindi-cmu/leaderboard-top.png
+excerpt: "39e au classement public, 12e au privé. Une semaine de hackathon où j'ai appris à croire ma validation plutôt que le leaderboard, et à laisser des points sur la table."
+---
+
+<img src="/images/blog/zindi-cmu/challenge-header.png" alt="En-tête du challenge Zindi CMU Climate Risk and Health Prediction" style={{width: "100%", borderRadius: "8px", margin: "0 0 1.5rem 0"}} />
+
+Le 27 novembre, le classement privé tombe. Je passe de la 39e place à la 12e.
+
+J'ai relu deux fois. Puis j'ai cherché les noms que je surveillais toute la semaine. Certains étaient dans le top 10 public. Un d'eux finit 93e.
+
+Je n'ai pas ri tout de suite. Un peu après, si.
+
+<img src="/images/blog/zindi-cmu/leaderboard-top.png" alt="Haut du classement final : le rang privé à gauche, le score public au milieu" style={{float: "right", width: "48%", margin: "0.5rem 0 1rem 1.5rem", padding: "10px 10px 14px", background: "#fff", boxShadow: "0 6px 18px rgba(0,0,0,.15)", transform: "rotate(1.5deg)"}} />
+
+## Une semaine à reculer
+
+Le challenge, c'est le **University Hackathon by CMU : Climate Risk and Health Prediction**, sur Zindi, du 20 au 27 novembre 2026. 138 inscrits, 108 actifs. Je concours sous le pseudo BeNcHmArk.
+
+Au début, je suis dans le top 5. Ça ne dure pas.
+
+Chaque jour, je soumets, je grappille un peu, et je recule quand même. Les autres vont plus vite. Je descends, je descends, et je finis la semaine autour de la 39e place au public.
+
+Le plus frustrant, ce sont les collègues. Des ambassadeurs Zindi, comme moi. Je m'étais fixé de les dépasser au score public. Je n'y arrivais pas.
+
+## Le problème, en une phrase
+
+On reçoit des décès. Pour chacun, il faut dire si sa cause est « sensible au climat » : oui ou non.
+
+Le score mélange deux choses : **0,6 × F1** (au seuil de 0,5) **+ 0,4 × AUC**. Il faut donc bien trancher, et bien classer.
+
+<img src="/images/blog/zindi-cmu/ma-ligne.png" alt="Ma ligne au classement final : 12e, score public 0.841064425, 12 soumissions" style={{float: "left", width: "46%", margin: "0.5rem 1.5rem 1rem 0", padding: "10px 10px 14px", background: "#fff", boxShadow: "0 6px 18px rgba(0,0,0,.15)", transform: "rotate(-1.5deg)"}} />
+
+## Le jour où le public m'a contredit
+
+Le tournant, c'est la v04.
+
+Sur ma validation, elle est meilleure que la v03. Au public, elle est moins bonne : 0,834 contre 0,839.
+
+Deux options. Croire le leaderboard et jeter ma validation. Ou croire ma validation et me demander ce qui cloche.
+
+J'ai fait un calcul bête. Le score public ne porte que sur environ 206 lignes du test. Deux lignes de plus ou de moins, et le score bouge de 0,004. Mon écart entre v03 et v04 tenait dans ce bruit.
+
+Alors on a durci la validation au lieu de courir après le public.
+
+## La solution
+
+<div style={{clear: "both"}} />
+
+<Mermaid chart={`flowchart LR
+  A[Train officiel] --> B[Features tabulaires]
+  B --> C[GroupKFold 5 plis par village x 10 répétitions]
+  C --> D[LightGBM]
+  C --> E[XGBoost]
+  C --> F[CatBoost]
+  C --> G[TabPFN v2]
+  D --> H[Moyenne arbres 10 seeds]
+  E --> H
+  F --> H
+  H -->|75 %| I[Blend]
+  G -->|25 %| I
+  I --> J[Seuil fixe 0.5]
+  J --> K[Soumission v5]`} />
+
+**La validation d'abord.** Cinq plis groupés par village : un même village n'est jamais à la fois en entraînement et en validation. Pour la v5, cette validation est répétée dix fois, avec des seeds de 42 à 51. Je compare deux versions sur la log-loss et l'AUC, appariées, avec une marge de deux erreurs standard. Le score public ne décide de rien.
+
+<img src="/images/blog/zindi-cmu/cv-vs-public.png" alt="Score de validation croisée et score public, de v02 à v05" style={{float: "right", width: "52%", margin: "0.5rem 0 1rem 1.5rem", padding: "10px 10px 14px", background: "#fff", boxShadow: "0 6px 18px rgba(0,0,0,.15)", transform: "rotate(1deg)"}} />
+
+**Une validation qui mentait un peu.** Avant, l'arrêt précoce des arbres regardait le pli de validation. Résultat : une CV trop optimiste. Dans la v5, le nombre d'arbres est fixe. Avec cette CV corrigée, la v04 passe sous la v03 (0,8194 contre 0,8202). Exactement comme au public. Ma validation disait vrai, elle avait juste besoin d'être honnête.
+
+**Le modèle.** 75 % d'un ensemble d'arbres (LightGBM, XGBoost, CatBoost, dix seeds chacun) et 25 % de TabPFN v2, un modèle de fondation tabulaire pré-entraîné. TabPFN a été le seul levier stable de toute la semaine. Seuil fixe à 0,5, sans réglage.
+
+**Ce que j'ai retiré.** Les données climatiques fournies. Oui, dans un challenge sur le climat. Elles faisaient baisser la CV groupée, alors elles sont sorties.
+
+<img src="/images/blog/zindi-cmu/rupture-2017.png" alt="Score avant et après le 1er juillet 2017" style={{float: "left", width: "48%", margin: "0.5rem 1.5rem 1rem 0", padding: "10px 10px 14px", background: "#fff", boxShadow: "0 6px 18px rgba(0,0,0,.15)", transform: "rotate(-1deg)"}} />
+
+**Le piège caché : 2017.** Les données changent de régime vers le milieu de 2017. La part de décès sensibles au climat passe de 69 % à 53 %, progressivement. Mon modèle fait 0,855 avant le 1er juillet 2017 et 0,678 après. Je ne l'ai pas « réglé », mais je l'ai suivi à chaque version, pour ne pas me raconter d'histoires.
+
+Au final, la v5 fait **0,8202** en validation et **0,8411** au public.
+
+<img src="/images/blog/zindi-cmu/soumissions.png" alt="Mes 12 soumissions, v5 et v3 sélectionnées pour le privé" style={{float: "right", width: "46%", margin: "0.5rem 0 1rem 1.5rem", padding: "10px 10px 14px", background: "#fff", boxShadow: "0 6px 18px rgba(0,0,0,.15)", transform: "rotate(1.5deg)"}} />
+
+## Savoir s'arrêter
+
+Après la v5, j'ai encore soumis huit fois. Aucune de ces soumissions n'a fait mieux au public.
+
+Les derniers gains ne se comptaient plus qu'en millièmes. Si je forçais encore, je savais où ça menait : droit dans l'overfitting du public.
+
+Et il y avait une raison moins noble. J'étais sur d'autres challenges, et mon quota de GPU sur Kaggle est précieux. Je n'allais pas le brûler pour trois millièmes.
+
+Pour le privé, j'ai coché la v5, et la v3 en couverture.
+
+## Les réponses étaient là
+
+En faisant l'étude de l'existant, on est tombés sur un échantillon public de la base source. Il recoupait une partie des données. Avec, on aurait su la vraie réponse pour certaines lignes.
+
+On a mesuré l'effet, hors ligne, sur nos propres prédictions de validation, sans jamais rien soumettre : environ **+0,023**.
+
+C'était tentant. Je n'étais même pas éligible aux prix, puisque je n'étais pas en présentiel à CMU. Personne n'aurait perdu d'argent.
+
+Mais c'est interdit par le règlement. Et c'est un résultat que je veux pouvoir montrer sans baisser les yeux. Je suis croyant, aussi : tricher, pour moi, c'est un péché, même pour un rang.
+
+On a laissé les 0,023 sur la table. Difficilement. Mais vraiment.
+
+## Reproduire
+
+Le code est public : [zoom-BT/zindi-cmu-climate-health-v05](https://github.com/zoom-BT/zindi-cmu-climate-health-v05). Sans les données du challenge, qu'il faut récupérer sur Zindi.
+
+Tout tourne sur CPU, en scripts Python, sans GPU. Dans l'ordre :
+
+1. `src/train_v05_cv.py` entraîne les arbres en CV répétée.
+2. `src/pack_features.py` prépare les features pour TabPFN.
+3. `src/tabpfn_cv.py` puis `src/tabpfn_predict.py` font passer TabPFN.
+4. `src/make_v05_blend.py` fait le mélange 75/25.
+
+Le README détaille les commandes. Attention : deux environnements, avec deux versions de scikit-learn et de pandas (`requirements-gbm.txt` et `requirements-tabpfn.txt`).
+
+| Environnement | Versions |
+|---|---|
+| Arbres | Python 3.13.5, lightgbm 4.7.0, xgboost 3.4.1, catboost 1.2.10, scikit-learn 1.9.1, numpy 2.5.5, pandas 3.1.1 |
+| Fondations | tabpfn 2.2.1, tabicl 2.2.0, torch 2.5.1+cpu, scikit-learn 1.6.1, pandas 2.3.3 |
+
+## Ce que je retiens
+
+1. **Un leaderboard public de 200 lignes, c'est un sondage, pas un verdict.** Calcule combien vaut une ligne avant de paniquer.
+2. **Groupe ta validation comme le test est construit.** Ici, par village.
+3. **Méfie-toi d'une CV qui t'arrange.** L'arrêt précoce sur le pli de validation m'a menti gentiment.
+4. **Retire ce qui fait baisser la CV, même si le sujet du challenge dit le contraire.**
+5. **Une donnée interdite reste interdite, même quand il n'y a rien à gagner.** Surtout quand il n'y a rien à gagner.
+
+Le classement reste provisoire jusqu'au 18 décembre 2026, le temps de la revue des solutions. Je croise les doigts pour ceux qui ont joué propre. Moi compris.
