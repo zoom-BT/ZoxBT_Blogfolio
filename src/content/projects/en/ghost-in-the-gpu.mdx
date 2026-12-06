@@ -1,0 +1,33 @@
+---
+title: "Ghost in the GPU"
+excerpt: "I share one RTX 3090 Ti across two Proxmox VMs with CUDA MPS. On 20 May 2026, two matrix_multiply jobs finished in 1593 ms and 1586 ms."
+date: 2026-05-20
+category: ai
+order: 1
+featured: true
+status: completed
+tags:
+  - CUDA
+  - Proxmox
+  - GPU
+  - ENSPY
+technologies:
+  - CUDA MPS
+  - Proxmox
+  - Python
+  - RTX 3090 Ti
+github_url: "https://github.com/zoom-BT/ghost-in-the-gpu"
+teaser: /images/projects/ghost-rtx3090.jpg
+---
+
+I shared one RTX 3090 Ti across two Proxmox VMs with CUDA MPS. I wrote the HTTP proxy that accepts jobs from the VMs, and `gpu-agent-ZoxBT`, the agent that watches the card.
+
+Proxmox normally locks a GPU to a single VM through VFIO passthrough. On the OMEGA cluster at ENSPY (3 nodes, 3 RTX 3090 Ti, team OMEGA, 2025-2026), a VM that needs only a slice of the card still holds the whole device. Supervisors: Ing. Alain Mbo, Ing. Abel Zogning, Ing. Nassair Foupouagnigni. The host runs CUDA MPS. The proxy (`omega-gpu-proxy`) sits between the VMs and the GPU. The agent can signal the live migrator when usage crosses its threshold.
+
+On 20 May 2026 I submitted two `matrix_multiply` jobs at the same time, on the same card (24564 MiB). VM 2380 finished in **1593 ms**. VM 2382 finished in **1586 ms**. Both checksums were 33466198.0. The README logs the submissions at 14:45:29.627Z and 14:45:29.851Z.
+
+Stack: Proxmox VE 9.1, CUDA MPS, Python, NVIDIA RTX 3090 Ti.
+
+Repo: [github.com/zoom-BT/ghost-in-the-gpu](https://github.com/zoom-BT/ghost-in-the-gpu). Figures from the README, section "Preuve de parallélisme".
+
+The photo is an RTX 3090 Founders Edition by Adam Kapetanakis, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:RTX_3090_Founders_Edition!.jpg). The card in this project is an RTX 3090 Ti. The repository has no photo of that card.

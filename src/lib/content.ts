@@ -23,22 +23,43 @@ function parseFile<T>(filePath: string, slug: string): T & { content: string; re
   } as unknown as T & { content: string; readingTime: string };
 }
 
+function attachBlogPost(project: Project, locale: string): Project {
+  if (!project.blog_slug) return project;
+  const post = getPostBySlug(project.blog_slug, locale);
+  if (!post) return project;
+  return {
+    ...project,
+    title: post.title,
+    excerpt: post.excerpt,
+    date: post.date,
+    tags: post.tags ?? [],
+    teaser: post.teaser,
+    readingTime: post.readingTime,
+    blogCategories: post.categories,
+  };
+}
+
 export function getProjects(locale: string = 'fr'): Project[] {
   const dir = path.join(contentDir, 'projects', locale);
   const files = getFiles(dir);
   return files
     .map((f) => {
       const slug = f.replace(/\.(mdx|md)$/, '');
-      return parseFile<Project>(path.join(dir, f), slug);
+      return attachBlogPost(parseFile<Project>(path.join(dir, f), slug), locale);
     })
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .sort((a, b) => {
+      const ao = a.order ?? Number.MAX_SAFE_INTEGER;
+      const bo = b.order ?? Number.MAX_SAFE_INTEGER;
+      if (ao !== bo) return ao - bo;
+      return new Date(b.date).getTime() - new Date(a.date).getTime();
+    });
 }
 
 export function getProjectBySlug(slug: string, locale: string = 'fr'): Project | null {
   const dir = path.join(contentDir, 'projects', locale);
   const file = [`${slug}.mdx`, `${slug}.md`].find((f) => fs.existsSync(path.join(dir, f)));
   if (!file) return null;
-  return parseFile<Project>(path.join(dir, file), slug);
+  return attachBlogPost(parseFile<Project>(path.join(dir, file), slug), locale);
 }
 
 export function getPosts(locale: string = 'fr'): BlogPost[] {

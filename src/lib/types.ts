@@ -4,12 +4,16 @@ export interface Project {
   excerpt: string;
   date: string;
   category: string;
+  order?: number;
   featured: boolean;
   status: string;
   tags: string[];
   technologies: string[];
   github_url?: string;
   demo_url?: string;
+  report_url?: string;
+  blog_slug?: string;
+  blogCategories?: string[];
   teaser?: string;
   content: string;
   readingTime: string;

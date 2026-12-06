@@ -1,0 +1,33 @@
+---
+title: "Lumenscreen, le site du stage"
+excerpt: "Pendant mon stage à UMMISCO, j'ai construit Lumenscreen, un site Next.js local devant un service FastAPI. C'est une démo d'enseignement, pas un dispositif médical."
+date: 2026-09-24
+category: internship
+featured: true
+status: completed
+tags:
+  - Stage
+  - Next.js
+  - FastAPI
+  - UMMISCO
+technologies:
+  - Next.js
+  - React
+  - TypeScript
+  - FastAPI
+github_url: "https://github.com/zoom-BT/lumenscreen-oasis-research-intern"
+report_url: "https://drive.google.com/file/d/1Ib7W9jhF2L5jNQkemXTXWr7TXuRtBcLu/view?usp=sharing"
+teaser: /images/projects/lumenscreen-architecture.png
+---
+
+J'ai construit Lumenscreen, le petit site de mon stage à UMMISCO (du 24 juillet au 24 septembre 2026). Pr Norbert Tsopze a supervisé le stage. Dr Bernard Fongang (AI-BOND, UT Health San Antonio) et Pr Paulin Melatagia Yonta en ont assuré la co-supervision. Je n'avais pas d'accord d'utilisation pour NACC, ADNI ou Framingham, donc ce site ne tourne pas sur ces cohortes.
+
+Le front est une application Next.js (App Router) sur le port 3000. Elle proxifie `/api/*` vers un service FastAPI sur le port 8000. La navigation a quatre pages : Protocole, Diagnostic, Prévention et Architecture. L'accueil est un écran de protocole. Le visiteur coche une case pour confirmer qu'il a lu le bandeau, puis le formulaire ouvre la page de diagnostic.
+
+L'API expose `/api/health`, `/api/contrat` et `/api/diagnose`. Le contrat d'entrée accepte huit champs (sexe, âge, éducation, SES, MMSE, eTIV, nWBV, ASF). Il refuse le CDR, le groupe clinique et les identifiants. Le code présente l'outil comme une démo pédagogique, pas comme un dispositif médical ni comme un avis clinique.
+
+Stack : Next.js 16, React 19, TypeScript, FastAPI, Python.
+
+Rapport : [rapport de stage](https://drive.google.com/file/d/1Ib7W9jhF2L5jNQkemXTXWr7TXuRtBcLu/view?usp=sharing).
+
+Dépôt : [github.com/zoom-BT/lumenscreen-oasis-research-intern](https://github.com/zoom-BT/lumenscreen-oasis-research-intern). Les pages et le contrat sont dans `lumenscreen-web` et `lumenscreen`.
