@@ -12,6 +12,8 @@ export interface Project {
   github_url?: string;
   demo_url?: string;
   report_url?: string;
+  blog_slug?: string;
+  blogCategories?: string[];
   teaser?: string;
   content: string;
   readingTime: string;

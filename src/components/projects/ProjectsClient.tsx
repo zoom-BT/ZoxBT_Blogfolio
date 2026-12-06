@@ -4,10 +4,25 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimatedSection from '@/components/shared/AnimatedSection';
-import { Project } from '@/lib/types';
+import BlogCard from '@/components/blog/BlogCard';
+import { BlogPost, Project } from '@/lib/types';
 import { getCategoryLabel } from '@/lib/utils';
 
 const categories = ['all', 'ai', 'nlp', 'ml', 'competition', 'internship', 'web'];
+
+function blogPostFromProject(project: Project): BlogPost {
+  return {
+    slug: project.blog_slug || project.slug,
+    title: project.title,
+    date: project.date,
+    categories: project.blogCategories ?? [],
+    tags: project.tags ?? [],
+    excerpt: project.excerpt,
+    teaser: project.teaser,
+    readingTime: project.readingTime,
+    content: '',
+  };
+}
 
 function statusLabel(status: string, locale: string): string {
   if (status === 'completed') return locale === 'fr' ? 'Terminé' : 'Completed';
@@ -81,7 +96,11 @@ export default function ProjectsClient({ projects, locale }: { projects: Project
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
+                  className="h-full"
                 >
+                  {project.blog_slug ? (
+                    <BlogCard post={blogPostFromProject(project)} locale={locale} />
+                  ) : (
                   <div className="card group flex h-full flex-col overflow-hidden p-0">
                     <Link href={`/${locale}/projects/${project.slug}`} className="block flex-1">
                       {/* Image placeholder */}
@@ -139,6 +158,7 @@ export default function ProjectsClient({ projects, locale }: { projects: Project
                       </div>
                     )}
                   </div>
+                  )}
                 </motion.div>
               ))}
             </AnimatePresence>

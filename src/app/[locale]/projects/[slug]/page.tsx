@@ -1,5 +1,5 @@
 import { getProjects, getProjectBySlug } from '@/lib/content';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
@@ -46,6 +46,7 @@ export default async function ProjectPage({
   const { locale, slug } = await params;
   const project = getProjectBySlug(slug, locale);
   if (!project) notFound();
+  if (project.blog_slug) redirect(`/${locale}/blog/${project.blog_slug}`);
 
   const back = locale === 'fr' ? 'Retour aux projets' : 'Back to projects';
   const repoLabel = locale === 'fr' ? 'Voir le dépôt' : 'View repository';
