@@ -7,7 +7,7 @@ import AnimatedSection from '@/components/shared/AnimatedSection';
 import { Project } from '@/lib/types';
 import { getCategoryLabel } from '@/lib/utils';
 
-const categories = ['all', 'ai', 'nlp', 'ml', 'competition', 'web'];
+const categories = ['all', 'ai', 'nlp', 'ml', 'competition', 'internship', 'web'];
 
 function statusLabel(status: string, locale: string): string {
   if (status === 'completed') return locale === 'fr' ? 'Terminé' : 'Completed';
@@ -106,7 +106,7 @@ export default function ProjectsClient({ projects, locale }: { projects: Project
                       <div className="p-6">
                         <div className="mb-3 flex items-center gap-2">
                           <span className="tag">
-                            {project.category?.toUpperCase()}
+                            {getCategoryLabel(project.category, locale)}
                           </span>
                           {project.featured && (
                             <span className="text-xs font-medium text-[var(--text-secondary)]">{t.featuredBadge}</span>

@@ -1,0 +1,33 @@
+---
+title: "Tchoutzify"
+excerpt: "I built Tchoutzify, the agent inside TuneZine AI. On a Spotify track change it writes a narration, Henri reads it aloud, and the text lands on Telegram."
+date: 2026-05-04
+category: ai
+featured: true
+status: completed
+tags:
+  - n8n
+  - Spotify
+  - Telegram
+  - Agent
+technologies:
+  - n8n
+  - Gemini
+  - Python
+  - Telegram
+github_url: "https://github.com/zoom-BT/Tchoutzify-Agent"
+---
+
+I built Tchoutzify so a song would tell me its story while I listened. TuneZine AI is the system I deploy. Tchoutzify is the agent: it listens, analyzes, and talks.
+
+An n8n workflow notices a Spotify track change within 5 seconds. Google Gemini 2.5 Flash writes a cultural narration. Henri, the Microsoft Edge TTS voice `fr-FR-HenriNeural`, pauses the music, reads the narration, and the track resumes. The same text arrives on a Telegram bot. Sending "analyse" asks for the current track. A mood word on Telegram creates a playlist in Spotify and starts it.
+
+The post shows four workflows: `spotify_watcher`, `llm_narrator`, `mood_engine`, and `tts_runner`. The local server in the repo is Flask, on port 5001.
+
+Stack: n8n, Gemini 2.5 Flash, Microsoft Edge TTS, Telegram, Spotify, Python.
+
+Repo: [github.com/zoom-BT/Tchoutzify-Agent](https://github.com/zoom-BT/Tchoutzify-Agent).
+
+Write-up: [TCHOUTZIFY on the blog](/en/blog/tunezine-ai).
+
+Demo: [YouTube](https://www.youtube.com/watch?v=f5Rpp6tjBAg).

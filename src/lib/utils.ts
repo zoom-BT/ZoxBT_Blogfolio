@@ -17,6 +17,7 @@ export function getCategoryColor(category: string): string {
     ml: 'from-orange-500 to-red-600',
     web: 'from-cyan-500 to-blue-600',
     competition: 'from-yellow-500 to-orange-600',
+    internship: 'from-slate-500 to-slate-700',
   };
   return colors[category] || 'from-gray-500 to-gray-600';
 }
@@ -29,6 +30,7 @@ export function getCategoryLabel(category: string, locale: string = 'fr'): strin
     ml: { fr: 'Machine Learning', en: 'Machine Learning' },
     web: { fr: 'Web', en: 'Web' },
     competition: { fr: 'Compétition', en: 'Competition' },
+    internship: { fr: 'Stage', en: 'Internship' },
   };
   return labels[category]?.[locale] || category;
 }

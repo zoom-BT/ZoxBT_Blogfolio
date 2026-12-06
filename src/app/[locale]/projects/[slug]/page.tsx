@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import type { Metadata } from 'next';
-import { formatDate } from '@/lib/utils';
+import { formatDate, getCategoryLabel } from '@/lib/utils';
 
 export async function generateStaticParams() {
   const projects = getProjects('fr');
@@ -64,7 +64,7 @@ export default async function ProjectPage({
           </Link>
           <div className="mb-4 flex flex-wrap items-center gap-3 text-sm text-[var(--text-secondary)]">
             <time>{formatDate(project.date, locale)}</time>
-            {project.category && <span className="tag">{project.category.toUpperCase()}</span>}
+            {project.category && <span className="tag">{getCategoryLabel(project.category, locale)}</span>}
             {project.status && <span className="tag">{statusLabel(project.status, locale)}</span>}
           </div>
           <h1 className="text-3xl font-black leading-tight text-[var(--text-primary)] md:text-5xl">

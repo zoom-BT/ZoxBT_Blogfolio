@@ -1,37 +1,32 @@
 ---
-title: "Du MCI à la démence : un plan, pas un score de cohorte"
-excerpt: "À UMMISCO, j'ai revu 14 articles et écrit un plan d'analyse anti-fuite pour NACC, ADNI et Framingham. Pas d'accès DUA, donc pas d'entraînement sur ces cohortes."
+title: "Lumenscreen, le site du stage"
+excerpt: "Pendant mon stage à UMMISCO, j'ai construit Lumenscreen, un site Next.js local devant un service FastAPI. C'est une démo d'enseignement, pas un dispositif médical."
 date: 2026-09-24
-category: ml
+category: internship
 featured: true
-status: in-progress
+status: completed
 tags:
-  - MCI
-  - NACC
-  - ADNI
-  - Plan d'analyse
-technologies:
-  - Python
-  - FastAPI
+  - Stage
   - Next.js
+  - FastAPI
+  - UMMISCO
+technologies:
+  - Next.js
+  - React
+  - TypeScript
+  - FastAPI
 github_url: "https://github.com/zoom-BT/lumenscreen-oasis-research-intern"
-report_url: "https://github.com/zoom-BT/lumenscreen-oasis-research-intern/blob/main/Rapport_stage_4GI.md"
+report_url: "https://drive.google.com/file/d/1Ib7W9jhF2L5jNQkemXTXWr7TXuRtBcLu/view?usp=sharing"
 ---
 
-J'ai écrit une revue de littérature et un plan d'analyse pour prédire la conversion du trouble cognitif léger vers la démence. Je n'ai pas entraîné de modèle de conversion sur NACC, ADNI ou Framingham.
+J'ai construit Lumenscreen, le petit site de mon stage à UMMISCO (du 24 juillet au 24 septembre 2026). Pr Norbert Tsopze a supervisé le stage. Dr Bernard Fongang (AI-BOND, UT Health San Antonio) et Pr Paulin Melatagia Yonta en ont assuré la co-supervision. Je n'avais pas d'accord d'utilisation pour NACC, ADNI ou Framingham, donc ce site ne tourne pas sur ces cohortes.
 
-Le stage s'est déroulé à UMMISCO, du 24 juillet au 24 septembre 2026. Pr Norbert Tsopze l'a supervisé. Dr Bernard Fongang (AI-BOND, UT Health San Antonio) et Pr Paulin Melatagia Yonta l'ont co-supervisé. La question posée est le risque de conversion à 2 ans et à 5 ans, sur ces trois cohortes.
+Le front est une application Next.js (App Router) sur le port 3000. Elle proxifie `/api/*` vers un service FastAPI sur le port 8000. La navigation a quatre pages : Protocole, Diagnostic, Prévention et Architecture. L'accueil est un écran de protocole. Le visiteur coche une case pour confirmer qu'il a lu le bandeau, puis le formulaire ouvre la page de diagnostic.
 
-Les fichiers individuels sont derrière un accord d'utilisation (DUA). Je n'y ai pas eu accès. Le rapport ne contient ni effectif ni AUC sur NACC, ADNI ou Framingham.
+L'API expose `/api/health`, `/api/contrat` et `/api/diagnose`. Le contrat d'entrée accepte huit champs (sexe, âge, éducation, SES, MMSE, eTIV, nWBV, ASF). Il refuse le CDR, le groupe clinique et les identifiants. Le code présente l'outil comme une démo pédagogique, pas comme un dispositif médical ni comme un avis clinique.
 
-La revue porte sur un corpus de 14 articles, chiffre que le rapport donne lui-même, plus les lectures assignées par les encadrants. Le plan a été figé avant toute donnée individuelle. Il prend une ligne par participant à la visite index, garde les profils incomplets, prévoit une fusion tardive, et verrouille à l'avance les rotations de validation externe, la calibration, les courbes de décision et les contrôles d'équité. Il doit aussi nommer le plus petit paquet de données encore utile.
+Stack : Next.js 16, React 19, TypeScript, FastAPI, Python.
 
-Un chiffre lu dans cette revue, pas un modèle que j'ai entraîné : Xia et al. (2025) indiquent que 66.7 % des modèles multimodaux de conversion sont construits sur ADNI, et que 10.1 % sont validés en externe.
+Rapport : [rapport de stage](https://drive.google.com/file/d/1Ib7W9jhF2L5jNQkemXTXWr7TXuRtBcLu/view?usp=sharing).
 
-J'ai aussi construit Lumenscreen, une démo d'enseignement (FastAPI et Next.js) sur les tables publiques OASIS-2. Ce n'est pas un dispositif médical. Ce n'est pas un résultat sur NACC, ADNI ou Framingham.
-
-Stack : le livrable est le plan écrit. Lumenscreen ajoute Python, FastAPI et Next.js.
-
-Rapport : [Rapport_stage_4GI.md](https://github.com/zoom-BT/lumenscreen-oasis-research-intern/blob/main/Rapport_stage_4GI.md).
-
-Dépôt : [github.com/zoom-BT/lumenscreen-oasis-research-intern](https://github.com/zoom-BT/lumenscreen-oasis-research-intern).
+Dépôt : [github.com/zoom-BT/lumenscreen-oasis-research-intern](https://github.com/zoom-BT/lumenscreen-oasis-research-intern). Les pages et le contrat sont dans `lumenscreen-web` et `lumenscreen`.

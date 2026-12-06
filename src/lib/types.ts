@@ -4,6 +4,7 @@ export interface Project {
   excerpt: string;
   date: string;
   category: string;
+  order?: number;
   featured: boolean;
   status: string;
   tags: string[];

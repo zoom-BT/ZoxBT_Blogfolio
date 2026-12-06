@@ -31,7 +31,12 @@ export function getProjects(locale: string = 'fr'): Project[] {
       const slug = f.replace(/\.(mdx|md)$/, '');
       return parseFile<Project>(path.join(dir, f), slug);
     })
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .sort((a, b) => {
+      const ao = a.order ?? Number.MAX_SAFE_INTEGER;
+      const bo = b.order ?? Number.MAX_SAFE_INTEGER;
+      if (ao !== bo) return ao - bo;
+      return new Date(b.date).getTime() - new Date(a.date).getTime();
+    });
 }
 
 export function getProjectBySlug(slug: string, locale: string = 'fr'): Project | null {

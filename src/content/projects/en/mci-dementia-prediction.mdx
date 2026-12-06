@@ -1,37 +1,32 @@
 ---
-title: "MCI to dementia: a plan, not a cohort score"
-excerpt: "At UMMISCO I reviewed 14 papers and wrote a leakage-resistant analysis plan for NACC, ADNI, and Framingham. I had no DUA, so I did not train on those cohorts."
+title: "Lumenscreen, the site from the internship"
+excerpt: "During my UMMISCO internship I built Lumenscreen, a local Next.js site in front of a FastAPI service. It is a teaching demo, not a medical device."
 date: 2026-09-24
-category: ml
+category: internship
 featured: true
-status: in-progress
+status: completed
 tags:
-  - MCI
-  - NACC
-  - ADNI
-  - Analysis plan
-technologies:
-  - Python
-  - FastAPI
+  - Internship
   - Next.js
+  - FastAPI
+  - UMMISCO
+technologies:
+  - Next.js
+  - React
+  - TypeScript
+  - FastAPI
 github_url: "https://github.com/zoom-BT/lumenscreen-oasis-research-intern"
-report_url: "https://github.com/zoom-BT/lumenscreen-oasis-research-intern/blob/main/Rapport_stage_4GI.md"
+report_url: "https://drive.google.com/file/d/1Ib7W9jhF2L5jNQkemXTXWr7TXuRtBcLu/view?usp=sharing"
 ---
 
-I wrote a literature review and an analysis plan for predicting conversion from mild cognitive impairment to dementia. I did not train a conversion model on NACC, ADNI, or Framingham.
+I built Lumenscreen, the small website from my UMMISCO internship (24 July to 24 September 2026). Pr Norbert Tsopze supervised the internship. Dr Bernard Fongang (AI-BOND, UT Health San Antonio) and Pr Paulin Melatagia Yonta co-supervised it. I had no data-use agreement for NACC, ADNI, or Framingham, so this site does not run on those cohorts.
 
-The internship ran at UMMISCO from 24 July to 24 September 2026. Pr Norbert Tsopze supervised it. Dr Bernard Fongang (AI-BOND, UT Health San Antonio) and Pr Paulin Melatagia Yonta co-supervised. The assigned question is 2-year and 5-year conversion risk on those three cohorts.
+The front is a Next.js app (App Router) on port 3000. It proxies `/api/*` to a FastAPI service on port 8000. The nav has four pages: Protocole, Diagnostic, Prévention, and Architecture. The home page is a protocol screen. The visitor checks a box to confirm they read the banner, then the form opens the diagnostic page.
 
-The individual files sit behind a data use agreement. I did not get access. The report has no headcount and no AUC on NACC, ADNI, or Framingham.
+The API exposes `/api/health`, `/api/contrat`, and `/api/diagnose`. The input contract accepts eight fields (sex, age, education, SES, MMSE, eTIV, nWBV, ASF). It rejects CDR, the clinical group, and identifiers. The code calls the tool a teaching demo, not a medical device and not clinical advice.
 
-The review covers a corpus of 14 papers, which the report names as such, plus the readings the supervisors assigned. The plan was fixed before any individual data. It uses one row per participant at the index visit, keeps incomplete profiles, specifies late fusion, and locks external-validation rotations, calibration, decision curves, and fairness checks in advance. It also has to name the smallest data package that would still be useful.
+Stack: Next.js 16, React 19, TypeScript, FastAPI, Python.
 
-One figure from that reading, not from a model I trained: Xia et al. (2025) report that 66.7% of multimodal conversion models are built on ADNI and that 10.1% are externally validated.
+Report: [internship report](https://drive.google.com/file/d/1Ib7W9jhF2L5jNQkemXTXWr7TXuRtBcLu/view?usp=sharing).
 
-I also built Lumenscreen, a teaching demo (FastAPI and Next.js) on the public OASIS-2 tables. It is not a medical device. It is not a result on NACC, ADNI, or Framingham.
-
-Stack: the deliverable is the written plan. Lumenscreen adds Python, FastAPI, and Next.js.
-
-Report: [Rapport_stage_4GI.md](https://github.com/zoom-BT/lumenscreen-oasis-research-intern/blob/main/Rapport_stage_4GI.md).
-
-Repo: [github.com/zoom-BT/lumenscreen-oasis-research-intern](https://github.com/zoom-BT/lumenscreen-oasis-research-intern).
+Repo: [github.com/zoom-BT/lumenscreen-oasis-research-intern](https://github.com/zoom-BT/lumenscreen-oasis-research-intern). The pages and the contract are in `lumenscreen-web` and `lumenscreen`.

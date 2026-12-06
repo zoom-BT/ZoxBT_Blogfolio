@@ -20,10 +20,10 @@ github_url: "https://github.com/zoom-BT/ZinEdge"
 
 I built ZinEdge, an Android app that runs Gemma 3n on the phone through LiteRT (MediaPipe `LlmInference`). A health question or a crop question is answered on the device. The design does not send the prompt to a server.
 
-Cloud models are useless when the network drops. The weights are too large for an APK, so the app expects the model file to be copied over USB with `adb`. On the next launch it picks the file up from app-specific storage.
+Cloud models are useless when the network drops. The model file is 4.92 GB, so it is not inside the APK. I copy it over USB with `adb`. On the next launch the app picks it up from app-specific storage.
 
 The README records a test on a **TECNO KI5k** (MediaTek Helio G85, 4 GB RAM, Android 13).
 
-Stack: Kotlin, Jetpack Compose, LiteRT, Room, Hilt, Gemma 3n E4B.
+Stack: Kotlin, Jetpack Compose, LiteRT, Room, Hilt, Gemma 3n.
 
 Repo: [github.com/zoom-BT/ZinEdge](https://github.com/zoom-BT/ZinEdge). The device is named in the README.
