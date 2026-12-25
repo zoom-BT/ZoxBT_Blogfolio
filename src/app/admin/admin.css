@@ -1,0 +1,8 @@
+/* Chart colors for the admin, validated with the dataviz palette checker (light on #ffffff, dark on #0d1117). */
+:root {
+  --viz-series-1: #257de0;
+}
+
+.dark {
+  --viz-series-1: #338ced;
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ThemeProvider } from 'next-themes';
 import '../globals.css';
+import './admin.css';
 
 export const metadata: Metadata = {
   title: 'Admin',
