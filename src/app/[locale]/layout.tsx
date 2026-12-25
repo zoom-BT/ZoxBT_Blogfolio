@@ -5,6 +5,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ScrollProgress from '@/components/shared/ScrollProgress';
 import NavigationProgress from '@/components/shared/NavigationProgress';
+import Tracker from '@/components/analytics/Tracker';
 import { NavigationProvider } from '@/lib/navigation';
 import { SITE_CONFIG } from '@/lib/constants';
 
@@ -54,6 +55,7 @@ export default async function LocaleLayout({
               {children}
             </main>
             <Footer locale={locale} />
+            <Tracker />
           </NavigationProvider>
         </ThemeProvider>
       </body>

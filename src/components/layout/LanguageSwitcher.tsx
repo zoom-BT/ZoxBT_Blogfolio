@@ -25,6 +25,8 @@ export default function LanguageSwitcher({ locale, isHero }: { locale: string; i
           <motion.button
             key={lang}
             onClick={() => navigate(newPath)}
+            data-track={lang !== locale ? 'lang_switch' : undefined}
+            data-track-target={lang !== locale ? lang : undefined}
             disabled={isThisPending}
             aria-busy={isThisPending}
             className={`relative rounded-md px-2.5 py-1 text-xs font-bold uppercase transition-colors ${

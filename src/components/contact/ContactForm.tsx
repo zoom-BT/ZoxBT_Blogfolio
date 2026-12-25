@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from 'react';
 import { motion } from 'framer-motion';
+import { trackClick } from '@/lib/analytics/client';
 
 // Replace with your Web3Forms access key from https://web3forms.com
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || 'YOUR_ACCESS_KEY_HERE';
@@ -32,6 +33,7 @@ export default function ContactForm({ locale }: { locale: string }) {
 
       if (data.success) {
         setStatus('success');
+        trackClick('contact_submit');
         form.reset();
         setTimeout(() => setStatus('idle'), 4000);
       } else {

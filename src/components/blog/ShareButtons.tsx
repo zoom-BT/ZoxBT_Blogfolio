@@ -32,6 +32,8 @@ export default function ShareButtons({ title, slug, locale }: { title: string; s
         {/* X / Twitter */}
         <a
           href={share.twitter}
+          data-track="share"
+          data-track-target="x"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-blue)] hover:text-[var(--accent-blue)]"
@@ -45,6 +47,8 @@ export default function ShareButtons({ title, slug, locale }: { title: string; s
         {/* LinkedIn */}
         <a
           href={share.linkedin}
+          data-track="share"
+          data-track-target="linkedin"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-blue)] hover:text-[var(--accent-blue)]"
@@ -58,6 +62,8 @@ export default function ShareButtons({ title, slug, locale }: { title: string; s
         {/* WhatsApp */}
         <a
           href={share.whatsapp}
+          data-track="share"
+          data-track-target="whatsapp"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition hover:border-[#25D366] hover:text-[#25D366]"
@@ -71,6 +77,8 @@ export default function ShareButtons({ title, slug, locale }: { title: string; s
         {/* Copier le lien */}
         <button
           onClick={copyLink}
+          data-track="share"
+          data-track-target="copy"
           className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-blue)] hover:text-[var(--accent-blue)]"
         >
           {copied ? (
