@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import ThemeToggle from '@/components/layout/ThemeToggle';
 import { createBrowserSupabase } from '@/lib/supabase/browser';
 import NoTrackToggle from './NoTrackToggle';
 
@@ -24,6 +25,7 @@ export default function AdminHeader({ title, children }: { title: string; childr
           {children}
         </div>
         <div className="flex flex-wrap items-center gap-4">
+          <ThemeToggle />
           <NoTrackToggle />
           <a href="/fr" className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
             Voir le site
