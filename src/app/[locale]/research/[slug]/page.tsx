@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import { formatDate } from '@/lib/utils';
+import Reactions from '@/components/reactions/Reactions';
 
 export async function generateStaticParams() {
   const items = getResearch('fr');
@@ -43,6 +44,9 @@ export default async function ResearchDetailPage({ params }: { params: Promise<{
           <article className="prose prose-lg max-w-none" style={{ color: 'var(--text-primary)' }}>
             <MDXRemote source={item.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] }, blockJS: false }} />
           </article>
+          <div className="mt-12">
+            <Reactions kind="research" slug={slug} locale={locale === 'en' ? 'en' : 'fr'} />
+          </div>
         </div>
       </section>
     </div>

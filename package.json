@@ -10,7 +10,6 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@giscus/react": "^3.1.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
     "@tailwindcss/typography": "^0.5.19",

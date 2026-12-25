@@ -19,7 +19,7 @@ const CONTENT: Record<'fr' | 'en', { title: string; intro: string; sections: Sec
   fr: {
     title: 'Confidentialité',
     intro:
-      "Ce site mesure son audience pour que je sache quels articles sont lus et d'où viennent les visiteurs. Voici exactement ce qui est mesuré, et ce qui ne l'est pas.",
+      "Ce site mesure son audience pour que je sache quels articles sont lus et d'où viennent les visiteurs. Il permet aussi de commenter et de liker les publications avec un compte. Voici exactement ce qui est gardé, et ce qui ne l'est pas.",
     sections: [
       {
         title: 'Ce qui est mesuré',
@@ -42,29 +42,44 @@ const CONTENT: Record<'fr' | 'en', { title: string; intro: string; sections: Sec
         ],
       },
       {
+        title: 'Comptes, commentaires et likes',
+        items: [
+          "Lire le site ne demande aucun compte. Un compte n'est demandé que pour commenter ou liker, afin de savoir qui commente et qui like.",
+          'Vous pouvez vous connecter avec Google ou avec un code reçu par email. Avec Google, Google sait que vous vous êtes connecté à ce site.',
+          'Ce qui est gardé : votre adresse email, votre nom affiché, votre photo Google si vous passez par Google, vos commentaires et vos likes.',
+          "Votre nom, votre photo et vos commentaires sont publics. Votre adresse email n'est jamais affichée : seul Balbino la voit, dans la page d'administration et dans l'email qui le prévient d'un nouveau commentaire.",
+          'La photo des comptes Google est affichée depuis les serveurs de Google.',
+          'Un cookie de session est posé seulement si vous vous connectez, pour que vous restiez connecté. Il ne sert pas à vous suivre.',
+          "Pour supprimer votre compte, vos commentaires et vos likes, écrivez à l'adresse indiquée plus bas.",
+        ],
+      },
+      {
         title: 'Hébergeurs et services utilisés',
         items: [
           "Vercel héberge le site et fournit la localisation approximative à partir de l'adresse IP.",
           'Supabase stocke les statistiques dans une base de données protégée, que seul le serveur du site peut lire.',
           "IPinfo, s'il est activé, donne le nom du réseau d'origine.",
-          'Les commentaires des articles passent par Giscus (GitHub) et le formulaire de contact par Web3Forms : ces services ne reçoivent que ce que vous choisissez de leur envoyer.',
+          'Supabase gère aussi les comptes, les commentaires et les likes, dans la même base protégée.',
+          "Google sert à la connexion « Continuer avec Google ». Gmail envoie les codes de connexion et les emails de notification.",
+          'Le formulaire de contact passe par Web3Forms, qui ne reçoit que ce que vous choisissez de lui envoyer.',
         ],
       },
       {
         title: 'Conservation',
         items: [
           "Les statistiques sont conservées sans limite de durée. Si la base devient trop volumineuse, les plus anciennes seront regroupées par jour.",
+          "Les comptes, les commentaires et les likes sont gardés jusqu'à ce que vous demandiez leur suppression.",
         ],
       },
     ],
     contact:
-      "Responsable : Balbino Tchoutzine. Pour toute question ou demande de suppression, écrivez à {email}. Comme aucune donnée enregistrée ne permet de vous reconnaître, il est difficile de retrouver vos visites une à une, mais je répondrai à chaque demande.",
-    updated: 'Dernière mise à jour : 25 décembre 2026',
+      "Responsable : Balbino Tchoutzine. Pour toute question ou demande de suppression, écrivez à {email}. Pour un compte, indiquez l'adresse email utilisée. Pour les statistiques, comme aucune donnée enregistrée ne permet de vous reconnaître, il est difficile de retrouver vos visites une à une, mais je répondrai à chaque demande.",
+    updated: 'Dernière mise à jour : 26 décembre 2026',
   },
   en: {
     title: 'Privacy',
     intro:
-      'This site measures its audience so I know which articles are read and where visitors come from. Here is exactly what is measured, and what is not.',
+      'This site measures its audience so I know which articles are read and where visitors come from. It also lets you comment on and like publications with an account. Here is exactly what is kept, and what is not.',
     sections: [
       {
         title: 'What is measured',
@@ -87,22 +102,39 @@ const CONTENT: Record<'fr' | 'en', { title: string; intro: string; sections: Sec
         ],
       },
       {
+        title: 'Accounts, comments and likes',
+        items: [
+          'Reading the site needs no account. An account is only asked for to comment or like, so that I know who comments and who likes.',
+          'You can sign in with Google or with a code sent by email. With Google, Google knows that you signed in to this site.',
+          'What is kept: your email address, your display name, your Google photo if you use Google, your comments and your likes.',
+          'Your name, photo and comments are public. Your email address is never shown: only Balbino sees it, in the admin page and in the email that tells him about a new comment.',
+          'The photo of Google accounts is displayed from Google’s servers.',
+          'A session cookie is set only if you sign in, so that you stay signed in. It is not used to follow you.',
+          'To delete your account, comments and likes, write to the address given below.',
+        ],
+      },
+      {
         title: 'Hosts and services',
         items: [
           'Vercel hosts the site and provides the approximate location from the IP address.',
           'Supabase stores the statistics in a protected database that only the site’s server can read.',
           'IPinfo, when enabled, provides the name of the origin network.',
-          'Article comments go through Giscus (GitHub) and the contact form through Web3Forms: these services only receive what you choose to send them.',
+          'Supabase also handles accounts, comments and likes, in the same protected database.',
+          'Google is used for “Continue with Google”. Gmail sends the sign-in codes and the notification emails.',
+          'The contact form goes through Web3Forms, which only receives what you choose to send it.',
         ],
       },
       {
         title: 'Retention',
-        items: ['Statistics are kept with no time limit. If the database grows too large, the oldest ones will be grouped by day.'],
+        items: [
+          'Statistics are kept with no time limit. If the database grows too large, the oldest ones will be grouped by day.',
+          'Accounts, comments and likes are kept until you ask for their deletion.',
+        ],
       },
     ],
     contact:
-      'Data controller: Balbino Tchoutzine. For any question or deletion request, write to {email}. Since no stored data can identify you, finding your visits one by one is hard, but I will answer every request.',
-    updated: 'Last updated: December 25, 2026',
+      'Data controller: Balbino Tchoutzine. For any question or deletion request, write to {email}. For an account, give the email address you used. For statistics, since no stored data can identify you, finding your visits one by one is hard, but I will answer every request.',
+    updated: 'Last updated: December 26, 2026',
   },
 };
 

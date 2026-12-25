@@ -7,8 +7,7 @@ import remarkGfm from 'remark-gfm';
 import dynamic from 'next/dynamic';
 import type { Metadata } from 'next';
 import { formatDate } from '@/lib/utils';
-import LikeButton from '@/components/blog/LikeButton';
-import CommentSection from '@/components/blog/CommentSection';
+import Reactions from '@/components/reactions/Reactions';
 import ShareButtons from '@/components/blog/ShareButtons';
 import Gallery from '@/components/blog/Gallery';
 
@@ -177,14 +176,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
           {/* Share */}
           <ShareButtons title={post.title} slug={slug} locale={locale} />
 
-          {/* Like */}
-          <div className="mt-8 flex justify-center">
-            <LikeButton slug={slug} />
-          </div>
-
-          {/* Comments */}
+          {/* Likes and comments */}
           <div className="mt-12">
-            <CommentSection locale={locale} />
+            <Reactions kind="blog" slug={slug} locale={locale === 'en' ? 'en' : 'fr'} />
           </div>
         </div>
       </section>

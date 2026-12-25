@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 let client: SupabaseClient | null = null;
 
-/** Browser client for the admin sign-in page. Uses the public (publishable) key only. */
+/** Browser client for the admin sign-in page and the visitors' sign-in dialog. Uses the public (publishable) key only. */
 export function createBrowserSupabase(): SupabaseClient {
   if (!client) {
     client = createBrowserClient(
