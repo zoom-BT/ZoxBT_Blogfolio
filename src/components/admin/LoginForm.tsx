@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import { loginErrorMessage } from '@/lib/auth/login-errors';
 import { createBrowserSupabase } from '@/lib/supabase/browser';
 
 const inputClass =
@@ -27,7 +28,7 @@ export default function LoginForm() {
     });
     setBusy(false);
     if (sendError) {
-      setError('Adresse non autorisée ou envoi impossible.');
+      setError(loginErrorMessage(sendError, 'email'));
       return;
     }
     setStep('code');
@@ -44,7 +45,7 @@ export default function LoginForm() {
     });
     if (verifyError) {
       setBusy(false);
-      setError('Code invalide ou expiré.');
+      setError(loginErrorMessage(verifyError, 'code'));
       return;
     }
     router.replace('/admin');
