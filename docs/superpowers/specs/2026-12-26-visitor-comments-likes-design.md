@@ -68,7 +68,7 @@ Choix de Balbino : **A**.
 
 - Lecture libre. Connexion par Google ou par code email, demandée seulement pour commenter ou liker.
 - Commentaires publiés tout de suite. Email à Balbino à chaque nouveau commentaire. Masquer ou supprimer depuis l'admin.
-- Bloc réactions sur le blog, la recherche et les projets.
+- Bloc réactions sur le blog, la recherche et les projets. Pour les projets, le bloc n'apparaît qu'une fois que chaque page projet montrera son projet (aujourd'hui « Coming Soon »).
 - Un seul niveau de réponses. Les réponses de Balbino portent un badge « Auteur ».
 - Chacun peut modifier ou supprimer ses propres commentaires. Un commentaire modifié affiche « modifié ».
 - Likes sur les publications seulement.
@@ -100,7 +100,7 @@ Admin : /admin/commentaires (nouvel onglet à côté de « Statistiques »).
 
 - **Blog** : le bloc remplace le `LikeButton` actuel (faux, stocké dans le navigateur) et le `CommentSection` Giscus, au même endroit, sous les boutons de partage.
 - **Recherche** : le bloc s'ajoute sous l'article.
-- **Projets** : les pages projet affichent aujourd'hui « Coming Soon » au lieu du projet (commit `d34ea8c`). Proposition : le bloc est prêt pour les projets (rubrique `projects` acceptée par le serveur), mais il ne s'affiche sur une page projet que lorsque celle-ci montre vraiment son projet. Construire ces pages est un chantier séparé. *(À confirmer par Balbino.)*
+- **Projets** : les pages projet affichent aujourd'hui « Coming Soon » au lieu du projet (commit `d34ea8c`). Décision de Balbino : le bloc est prêt pour les projets (rubrique `projects` acceptée par le serveur), mais il ne s'affiche sur une page projet que lorsque celle-ci montre vraiment son projet. Construire ces pages est un chantier séparé.
 - **Certifications** : pas de page par certification, donc pas de bloc.
 
 Rubriques acceptées par le serveur : `blog`, `research`, `projects`. Le serveur refuse un slug qui ne correspond à aucune publication existante.
