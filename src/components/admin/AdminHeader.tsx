@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import ThemeToggle from '@/components/layout/ThemeToggle';
 import { createBrowserSupabase } from '@/lib/supabase/browser';
+import AdminTabs from './AdminTabs';
 import NoTrackToggle from './NoTrackToggle';
 
 export default function AdminHeader({ title, children }: { title: string; children?: React.ReactNode }) {
@@ -40,6 +41,7 @@ export default function AdminHeader({ title, children }: { title: string; childr
           </button>
         </div>
       </div>
+      <AdminTabs />
     </header>
   );
 }
