@@ -20,19 +20,21 @@ export const COMMENT_LIMITS = [
   { windowMs: 86_400_000, max: 30 },
 ] as const;
 
-export type ErrorCode =
-  | 'unauthorized'
-  | 'profile_required'
-  | 'blocked'
-  | 'not_found'
-  | 'bad_request'
-  | 'invalid_body'
-  | 'invalid_parent'
-  | 'invalid_name'
-  | 'reserved_name'
-  | 'forbidden'
-  | 'rate_limited'
-  | 'unavailable';
+export const ERROR_CODES = [
+  'unauthorized',
+  'profile_required',
+  'blocked',
+  'not_found',
+  'bad_request',
+  'invalid_body',
+  'invalid_parent',
+  'invalid_name',
+  'reserved_name',
+  'forbidden',
+  'rate_limited',
+  'unavailable',
+] as const;
+export type ErrorCode = (typeof ERROR_CODES)[number];
 
 export interface Profile {
   userId: string;
