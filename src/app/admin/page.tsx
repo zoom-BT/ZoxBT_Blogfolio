@@ -7,9 +7,10 @@ import KpiCards, { formatCount } from '@/components/admin/KpiCards';
 import LiveFeed from '@/components/admin/LiveFeed';
 import PeriodPicker from '@/components/admin/PeriodPicker';
 import RankList from '@/components/admin/RankList';
+import TrafficMap from '@/components/admin/TrafficMap';
 import { parseDashboardQuery } from '@/lib/analytics/dashboard-query';
 import { formatDuration, UNREACHABLE_MESSAGE } from '@/lib/analytics/labels';
-import { getBreakdown, getDaily, getKpis, getOnlineCount, getRecentEvents } from '@/lib/analytics/queries';
+import { getBreakdown, getDaily, getKpis, getMapBubbles, getOnlineCount, getRecentEvents } from '@/lib/analytics/queries';
 import { buildTitleMap } from '@/lib/analytics/titles';
 import { groupVisits } from '@/lib/analytics/visits';
 import { requireAdmin } from '@/lib/auth/require-admin';
@@ -31,7 +32,7 @@ export default async function AdminPage({
 
   let data;
   try {
-    const [kpis, daily, pages, sources, countries, cities, devices, oses, browsers, langs, outbound, networks, recent, online] =
+    const [kpis, daily, pages, sources, countries, cities, devices, oses, browsers, langs, outbound, networks, recent, online, mapBubbles] =
       await Promise.all([
         getKpis(q),
         getDaily(q),
@@ -47,8 +48,9 @@ export default async function AdminPage({
         getBreakdown(q, 'network'),
         getRecentEvents(300),
         getOnlineCount(now),
+        getMapBubbles(q),
       ]);
-    data = { kpis, daily, pages, sources, countries, cities, devices, oses, browsers, langs, outbound, networks, recent, online };
+    data = { kpis, daily, pages, sources, countries, cities, devices, oses, browsers, langs, outbound, networks, recent, online, mapBubbles };
   } catch {
     data = null;
   }
@@ -98,7 +100,7 @@ export default async function AdminPage({
               )}
             </div>
 
-            <section id="carte" aria-label="Carte du trafic" />
+            <TrafficMap bubbles={data.mapBubbles} query={q} titles={titles} initialOnline={data.online} />
 
             <LiveFeed online={data.online} visits={groupVisits(data.recent).slice(0, 15)} titles={titles} />
           </>
