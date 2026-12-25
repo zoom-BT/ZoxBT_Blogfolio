@@ -4,8 +4,8 @@ import { SITE_CONFIG } from '@/lib/constants';
 export default function Footer({ locale }: { locale: string }) {
   const year = new Date().getFullYear();
   const t = locale === 'fr'
-    ? { rights: 'Tous droits réservés', built: 'Construit avec', quick: 'Navigation', contact: 'Contact' }
-    : { rights: 'All rights reserved', built: 'Built with', quick: 'Navigation', contact: 'Contact' };
+    ? { rights: 'Tous droits réservés', built: 'Construit avec', quick: 'Navigation', contact: 'Contact', privacy: 'Confidentialité' }
+    : { rights: 'All rights reserved', built: 'Built with', quick: 'Navigation', contact: 'Contact', privacy: 'Privacy' };
 
   return (
     <footer className="border-t border-[var(--border-light)]" style={{ background: 'var(--bg-secondary)' }}>
@@ -84,6 +84,9 @@ export default function Footer({ locale }: { locale: string }) {
         {/* Bottom */}
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[var(--border-light)] pt-6 text-xs text-[var(--text-tertiary)] sm:flex-row">
           <p>&copy; {year} {SITE_CONFIG.author.name}. {t.rights}.</p>
+          <Link href={`/${locale}/privacy`} className="underline underline-offset-2 transition-colors hover:text-[var(--text-primary)]">
+            {t.privacy}
+          </Link>
           <p>{t.built} <span className="font-medium text-[var(--text-primary)]">Next.js</span> &amp; <span className="font-medium text-[var(--text-primary)]">Vercel</span></p>
         </div>
       </div>
