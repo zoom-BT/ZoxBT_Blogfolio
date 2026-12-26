@@ -46,19 +46,16 @@ Le `**` final est nécessaire : l'adresse de retour porte la page d'où vient le
 
 **Authentication**, **Emails**, onglet **Templates**. Un tout nouveau compte reçoit le modèle **Confirm signup**, un compte existant le modèle **Magic Link** : modifiez les deux de la même façon.
 
-- Objet : `Votre code de connexion / Your sign-in code`
+Supabase envoie le même modèle à tout le monde, sans connaître la langue de la page : l'email est donc en anglais seulement.
+
+- Objet : `Your sign-in code`
 - Corps :
 
   ```html
-  <p>Bonjour,</p>
-  <p>Votre code de connexion au Blogfolio de Balbino Tchoutzine :</p>
-  <p style="font-size:28px;font-weight:bold;letter-spacing:4px">{{ .Token }}</p>
-  <p>Il expire dans quelques minutes. Si vous n'avez rien demandé, ignorez cet email.</p>
-  <hr>
   <p>Hello,</p>
   <p>Your sign-in code for Balbino Tchoutzine's Blogfolio:</p>
   <p style="font-size:28px;font-weight:bold;letter-spacing:4px">{{ .Token }}</p>
-  <p>It expires in a few minutes. If you did not ask for it, ignore this email.</p>
+  <p>It expires in a few minutes. If you did not ask for it, you can ignore this email.</p>
   ```
 
 Vérifiez que « Email OTP Length » vaut toujours **6** (**Sign In / Providers**, fournisseur **Email**).
