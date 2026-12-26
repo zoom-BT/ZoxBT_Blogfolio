@@ -29,3 +29,6 @@ next-env.d.ts
 
 # superpowers scratch (plans/specs docs are tracked; runtime state is not)
 .superpowers/
+
+# Google OAuth client files (hold the client secret)
+client_secret_*.json
