@@ -8,7 +8,13 @@ import {
   postComment,
   setLike,
 } from '@/lib/reactions/api-client';
-import { PENDING_KEY, savePendingAction, takePendingAction, type PendingAction } from '@/lib/reactions/pending';
+import {
+  PENDING_KEY,
+  savePendingAction,
+  settlePendingOnClose,
+  takePendingAction,
+  type PendingAction,
+} from '@/lib/reactions/pending';
 import { errorMessage, REACTIONS_TEXT } from '@/lib/reactions/text';
 import type { Kind, Locale, ReactionsPayload } from '@/lib/reactions/types';
 import { createBrowserSupabase } from '@/lib/supabase/browser';
@@ -232,10 +238,9 @@ export default function Reactions({ kind, slug, locale }: { kind: Kind; slug: st
     },
   };
 
-  const closeDialog = () => {
+  const closeDialog = (reason: 'dismissed' | 'done') => {
     setDialog((d) => ({ ...d, open: false }));
-    // Closed without signing in: forget the action, so it does not fire unexpectedly later.
-    if (!dataRef.current?.viewer) window.sessionStorage.removeItem(PENDING_KEY);
+    settlePendingOnClose(window.sessionStorage, reason);
   };
 
   const signOut = async () => {

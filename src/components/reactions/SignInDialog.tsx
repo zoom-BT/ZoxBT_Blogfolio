@@ -46,7 +46,8 @@ export default function SignInDialog({
   initialName: string;
   locale: Locale;
   t: ReactionsText;
-  onClose: () => void;
+  /** 'dismissed' when the visitor closed it (× or Escape), 'done' once signed in or named. */
+  onClose: (reason: 'dismissed' | 'done') => void;
   /** Called once the email code is accepted. Resolves to 'name' when a display name is still needed. */
   onSignedIn: () => Promise<'name' | 'done'>;
   onNameSaved: () => Promise<void>;
@@ -120,7 +121,7 @@ export default function SignInDialog({
     const nextStep = await onSignedIn();
     setBusy(false);
     if (nextStep === 'name') setStep('name');
-    else onClose();
+    else onClose('done');
   };
 
   const saveName = async (event: FormEvent) => {
@@ -135,13 +136,20 @@ export default function SignInDialog({
     }
     await onNameSaved();
     setBusy(false);
-    onClose();
+    onClose('done');
   };
 
   return (
     <dialog
       ref={dialogRef}
-      onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose('dismissed');
+      }}
+      onClose={() => {
+        // Closed by the browser itself while still meant to be open.
+        if (open) onClose('dismissed');
+      }}
       aria-labelledby="signin-title"
       className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-[var(--border-light)] bg-[var(--bg-primary)] p-0 text-[var(--text-primary)] shadow-2xl backdrop:bg-black/50"
     >
@@ -152,7 +160,7 @@ export default function SignInDialog({
           </h2>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => onClose('dismissed')}
             aria-label={t.close}
             className="-mr-2 -mt-1 rounded-lg px-2 py-1 text-xl leading-none text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >

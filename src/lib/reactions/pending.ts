@@ -53,3 +53,16 @@ export function takePendingAction(
     return null;
   }
 }
+
+/**
+ * The sign-in dialog closed. Dismissed by the visitor: forget what was waiting, so it never fires later by
+ * surprise (Supabase reports SIGNED_IN each time the tab comes back, which reloads the block).
+ */
+export function settlePendingOnClose(storage: Pick<Storage, 'removeItem'>, reason: 'dismissed' | 'done'): void {
+  if (reason !== 'dismissed') return;
+  try {
+    storage.removeItem(PENDING_KEY);
+  } catch {
+    // Storage disabled: nothing was saved either.
+  }
+}
