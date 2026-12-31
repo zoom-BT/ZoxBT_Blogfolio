@@ -1,0 +1,30 @@
+---
+title: "ZinEdge: Gemma 3n offline on a phone"
+excerpt: "I put Gemma 3n on an Android phone with LiteRT, so a health or crop question can be answered with no network. I tested it on a TECNO KI5k with 4 GB of RAM."
+date: 2026-05-28
+category: ai
+featured: false
+status: completed
+tags:
+  - On-device
+  - Gemma
+  - Android
+  - LiteRT
+technologies:
+  - Kotlin
+  - LiteRT
+  - Jetpack Compose
+  - Gemma 3n
+github_url: "https://github.com/zoom-BT/ZinEdge"
+teaser: /images/projects/zinedge.png
+---
+
+I built ZinEdge, an Android app that runs Gemma 3n on the phone through LiteRT (MediaPipe `LlmInference`). A health question or a crop question is answered on the device. The design does not send the prompt to a server.
+
+Cloud models are useless when the network drops. The model file is 4.92 GB, so it is not inside the APK. I copy it over USB with `adb`. On the next launch the app picks it up from app-specific storage.
+
+The README records a test on a **TECNO KI5k** (MediaTek Helio G85, 4 GB RAM, Android 13).
+
+Stack: Kotlin, Jetpack Compose, LiteRT, Room, Hilt, Gemma 3n.
+
+Repo: [github.com/zoom-BT/ZinEdge](https://github.com/zoom-BT/ZinEdge). The device is named in the README.

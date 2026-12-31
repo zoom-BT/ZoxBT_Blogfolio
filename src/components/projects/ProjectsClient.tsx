@@ -4,16 +4,37 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimatedSection from '@/components/shared/AnimatedSection';
-import { Project } from '@/lib/types';
+import BlogCard from '@/components/blog/BlogCard';
+import { BlogPost, Project } from '@/lib/types';
 import { getCategoryLabel } from '@/lib/utils';
 
-const categories = ['all', 'ai', 'nlp', 'ml', 'competition', 'web'];
+const categories = ['all', 'ai', 'nlp', 'ml', 'competition', 'internship', 'web'];
+
+function blogPostFromProject(project: Project): BlogPost {
+  return {
+    slug: project.blog_slug || project.slug,
+    title: project.title,
+    date: project.date,
+    categories: project.blogCategories ?? [],
+    tags: project.tags ?? [],
+    excerpt: project.excerpt,
+    teaser: project.teaser,
+    readingTime: project.readingTime,
+    content: '',
+  };
+}
+
+function statusLabel(status: string, locale: string): string {
+  if (status === 'completed') return locale === 'fr' ? 'Terminé' : 'Completed';
+  if (status === 'in-progress') return locale === 'fr' ? 'En cours' : 'In progress';
+  return status;
+}
 
 export default function ProjectsClient({ projects, locale }: { projects: Project[]; locale: string }) {
   const [filter, setFilter] = useState('all');
   const t = locale === 'fr'
-    ? { title: 'Portfolio - Projets', subtitle: "Selection de mes projets en Intelligence Artificielle, NLP, et developpement.", featured: 'Projets phares', all: 'Tous les Projets', total: 'Projets', completed: 'Termines' }
-    : { title: 'Portfolio - Projects', subtitle: 'Selection of my projects in Artificial Intelligence, NLP, and development.', featured: 'Featured Projects', all: 'All Projects', total: 'Projects', completed: 'Completed' };
+    ? { title: 'Portfolio - Projets', subtitle: 'Sélection de mes projets en intelligence artificielle, NLP et systèmes.', featured: 'Projets phares', featuredBadge: 'Phare', all: 'Tous les projets', total: 'Projets', completed: 'Terminés', empty: 'Aucun projet dans cette catégorie.', repo: 'Dépôt' }
+    : { title: 'Portfolio - Projects', subtitle: 'A selection of my projects in artificial intelligence, NLP, and systems.', featured: 'Featured projects', featuredBadge: 'Featured', all: 'All projects', total: 'Projects', completed: 'Completed', empty: 'No projects in this category.', repo: 'Repository' };
 
   const filtered = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
 
@@ -75,10 +96,18 @@ export default function ProjectsClient({ projects, locale }: { projects: Project
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
+                  className="h-full"
                 >
-                  <Link href={`/${locale}/projects/${project.slug}`}>
-                    <div className="card group h-full overflow-hidden p-0">
-                      {/* Image placeholder */}
+                  {project.blog_slug ? (
+                    <BlogCard post={blogPostFromProject(project)} locale={locale} />
+                  ) : (
+                  <div className="card group flex h-full flex-col overflow-hidden p-0">
+                    <Link href={`/${locale}/projects/${project.slug}`} className="block flex-1">
+                      {project.teaser ? (
+                        <div className="h-44 w-full overflow-hidden border-b border-[var(--card-border)]">
+                          <img src={project.teaser} alt="" className="h-full w-full object-cover object-top" />
+                        </div>
+                      ) : (
                       <div className="h-40 flex items-center justify-center border-b border-[var(--card-border)] bg-[var(--bg-secondary)]">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -97,13 +126,17 @@ export default function ProjectsClient({ projects, locale }: { projects: Project
                           <polyline points="21 15 16 10 5 21" />
                         </svg>
                       </div>
+                      )}
                       <div className="p-6">
                         <div className="mb-3 flex items-center gap-2">
                           <span className="tag">
-                            {project.category?.toUpperCase()}
+                            {getCategoryLabel(project.category, locale)}
                           </span>
                           {project.featured && (
-                            <span className="text-xs font-medium text-[var(--text-secondary)]">Featured</span>
+                            <span className="text-xs font-medium text-[var(--text-secondary)]">{t.featuredBadge}</span>
+                          )}
+                          {project.status && project.status !== 'completed' && (
+                            <span className="tag">{statusLabel(project.status, locale)}</span>
                           )}
                         </div>
                         <h3 className="mb-2 text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">{project.title}</h3>
@@ -115,18 +148,29 @@ export default function ProjectsClient({ projects, locale }: { projects: Project
                             ))}
                           </div>
                         )}
-                        <div className="flex gap-2">
-                          {project.github_url && (
-                            <span className="text-xs text-[var(--text-tertiary)]">GitHub</span>
-                          )}
-                        </div>
                       </div>
-                    </div>
-                  </Link>
+                    </Link>
+                    {project.github_url && (
+                      <div className="px-6 pb-5">
+                        <a
+                          href={project.github_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-bold text-[var(--accent-blue)] hover:underline"
+                        >
+                          {t.repo}
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                  )}
                 </motion.div>
               ))}
             </AnimatePresence>
           </motion.div>
+          {filtered.length === 0 && (
+            <p className="mt-8 text-center text-[var(--text-tertiary)]">{t.empty}</p>
+          )}
         </div>
       </section>
     </div>

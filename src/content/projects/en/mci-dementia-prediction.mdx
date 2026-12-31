@@ -1,0 +1,33 @@
+---
+title: "Lumenscreen, the site from the internship"
+excerpt: "During my UMMISCO internship I built Lumenscreen, a local Next.js site in front of a FastAPI service. It is a teaching demo, not a medical device."
+date: 2026-09-24
+category: internship
+featured: true
+status: completed
+tags:
+  - Internship
+  - Next.js
+  - FastAPI
+  - UMMISCO
+technologies:
+  - Next.js
+  - React
+  - TypeScript
+  - FastAPI
+github_url: "https://github.com/zoom-BT/lumenscreen-oasis-research-intern"
+report_url: "https://drive.google.com/file/d/1Ib7W9jhF2L5jNQkemXTXWr7TXuRtBcLu/view?usp=sharing"
+teaser: /images/projects/lumenscreen-architecture.png
+---
+
+I built Lumenscreen, the small website from my UMMISCO internship (24 July to 24 September 2026). Pr Norbert Tsopze supervised the internship. Dr Bernard Fongang (AI-BOND, UT Health San Antonio) and Pr Paulin Melatagia Yonta co-supervised it. I had no data-use agreement for NACC, ADNI, or Framingham, so this site does not run on those cohorts.
+
+The front is a Next.js app (App Router) on port 3000. It proxies `/api/*` to a FastAPI service on port 8000. The nav has four pages: Protocole, Diagnostic, Prévention, and Architecture. The home page is a protocol screen. The visitor checks a box to confirm they read the banner, then the form opens the diagnostic page.
+
+The API exposes `/api/health`, `/api/contrat`, and `/api/diagnose`. The input contract accepts eight fields (sex, age, education, SES, MMSE, eTIV, nWBV, ASF). It rejects CDR, the clinical group, and identifiers. The code calls the tool a teaching demo, not a medical device and not clinical advice.
+
+Stack: Next.js 16, React 19, TypeScript, FastAPI, Python.
+
+Report: [internship report](https://drive.google.com/file/d/1Ib7W9jhF2L5jNQkemXTXWr7TXuRtBcLu/view?usp=sharing).
+
+Repo: [github.com/zoom-BT/lumenscreen-oasis-research-intern](https://github.com/zoom-BT/lumenscreen-oasis-research-intern). The pages and the contract are in `lumenscreen-web` and `lumenscreen`.
