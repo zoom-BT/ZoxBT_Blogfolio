@@ -1,0 +1,144 @@
+---
+title: "Twelfth, on the way up"
+date: 2026-12-06
+categories:
+  - Competitions
+  - Machine Learning
+tags:
+  - Zindi
+  - CMU
+  - cross-validation
+  - TabPFN
+  - LightGBM
+  - health
+  - climate
+teaser: /images/blog/zindi-cmu/leaderboard-top.png
+excerpt: "39th on the public leaderboard, 12th on the private one. A hackathon week where I learned to trust my validation over the leaderboard, and to leave points on the table."
+---
+
+<img src="/images/blog/zindi-cmu/challenge-header.png" alt="Header of the Zindi CMU Climate Risk and Health Prediction challenge" style={{width: "100%", borderRadius: "8px", margin: "0 0 1.5rem 0"}} />
+
+On 27 November, the private leaderboard drops. I go from 39th to 12th.
+
+I read it twice. Then I looked for the names I had been watching all week. Some of them were in the public top 10. One of them finished 93rd.
+
+I didn't laugh right away. A bit later, I did.
+
+<img src="/images/blog/zindi-cmu/leaderboard-top.png" alt="Top of the final leaderboard: private rank on the left, public score in the middle" style={{float: "right", width: "48%", margin: "0.5rem 0 1rem 1.5rem", padding: "10px 10px 14px", background: "#fff", boxShadow: "0 6px 18px rgba(0,0,0,.15)", transform: "rotate(1.5deg)"}} />
+
+## A week of sliding back
+
+The challenge is the **University Hackathon by CMU: Climate Risk and Health Prediction**, on Zindi, from 20 to 27 November 2026. 138 joined, 108 active. I compete as BeNcHmArk.
+
+At first I'm in the top 5. It doesn't last.
+
+Every day I submit, I scrape a little, and I still slide back. Others move faster. Down, down, and I end the week around 39th on the public board.
+
+The most frustrating part is the colleagues. Zindi ambassadors, like me. I had set myself the goal of beating them on the public score. I couldn't.
+
+## The problem, in one sentence
+
+We get a list of deaths. For each one, say whether the cause is "climate sensitive": yes or no.
+
+The score mixes two things: **0.6 × F1** (at a 0.5 threshold) **+ 0.4 × AUC**. You have to decide well, and rank well.
+
+<img src="/images/blog/zindi-cmu/ma-ligne.png" alt="My row on the final leaderboard: 12th, public score 0.841064425, 12 submissions" style={{float: "left", width: "46%", margin: "0.5rem 1.5rem 1rem 0", padding: "10px 10px 14px", background: "#fff", boxShadow: "0 6px 18px rgba(0,0,0,.15)", transform: "rotate(-1.5deg)"}} />
+
+## The day the public board disagreed
+
+The turning point is v04.
+
+On my validation, it beats v03. On the public board, it loses: 0.834 against 0.839.
+
+Two options. Trust the leaderboard and throw away my validation. Or trust my validation and find out what's wrong.
+
+I did some basic math. The public score covers only about 206 rows of the test set. Two rows more or less, and the score moves by 0.004. My gap between v03 and v04 sat inside that noise.
+
+So we made the validation stricter instead of chasing the public board.
+
+## The solution
+
+<div style={{clear: "both"}} />
+
+<Mermaid chart={`flowchart LR
+  A[Official train] --> B[Tabular features]
+  B --> C[GroupKFold 5 folds by village x 10 repeats]
+  C --> D[LightGBM]
+  C --> E[XGBoost]
+  C --> F[CatBoost]
+  C --> G[TabPFN v2]
+  D --> H[Tree average 10 seeds]
+  E --> H
+  F --> H
+  H -->|75%| I[Blend]
+  G -->|25%| I
+  I --> J[Fixed threshold 0.5]
+  J --> K[Submission v5]`} />
+
+**Validation first.** Five folds grouped by village: the same village is never in both training and validation. For v5, this validation is repeated ten times, with seeds 42 to 51. I compare two versions on paired log-loss and AUC, with a two standard error margin. The public score decides nothing.
+
+<img src="/images/blog/zindi-cmu/cv-vs-public.png" alt="Cross-validation score and public score, v02 to v05" style={{float: "right", width: "52%", margin: "0.5rem 0 1rem 1.5rem", padding: "10px 10px 14px", background: "#fff", boxShadow: "0 6px 18px rgba(0,0,0,.15)", transform: "rotate(1deg)"}} />
+
+**A validation that lied a little.** Before, the trees' early stopping looked at the validation fold. The result: an optimistic CV. In v5, the number of trees is fixed. With this corrected CV, v04 drops below v03 (0.8194 against 0.8202). Exactly like on the public board. My validation was telling the truth. It just needed to be honest.
+
+**The model.** 75% tree ensemble (LightGBM, XGBoost, CatBoost, ten seeds each) and 25% TabPFN v2, a pretrained tabular foundation model. TabPFN was the only stable lever all week. Fixed 0.5 threshold, no tuning.
+
+**What I removed.** The climate data provided. Yes, in a climate challenge. It lowered the grouped CV, so it went out.
+
+<img src="/images/blog/zindi-cmu/rupture-2017.png" alt="Score before and after 1 July 2017" style={{float: "left", width: "48%", margin: "0.5rem 1.5rem 1rem 0", padding: "10px 10px 14px", background: "#fff", boxShadow: "0 6px 18px rgba(0,0,0,.15)", transform: "rotate(-1deg)"}} />
+
+**The hidden trap: 2017.** The data changes regime around mid-2017. The share of climate-sensitive deaths goes from 69% to 53%, gradually. My model scores 0.855 before 1 July 2017 and 0.678 after. I didn't "fix" it, but I tracked it at every version, so I wouldn't fool myself.
+
+In the end, v5 scores **0.8202** on validation and **0.8411** on the public board.
+
+<img src="/images/blog/zindi-cmu/soumissions.png" alt="My 12 submissions, v5 and v3 selected for the private leaderboard" style={{float: "right", width: "46%", margin: "0.5rem 0 1rem 1.5rem", padding: "10px 10px 14px", background: "#fff", boxShadow: "0 6px 18px rgba(0,0,0,.15)", transform: "rotate(1.5deg)"}} />
+
+## Knowing when to stop
+
+After v5, I submitted eight more times. None of them beat it on the public board.
+
+The last gains were counted in thousandths. If I kept pushing, I knew where it led: straight into overfitting the public board.
+
+And there was a less noble reason. I was in other challenges, and my Kaggle GPU quota is precious. I wasn't going to burn it for three thousandths.
+
+For the private board, I picked v5, with v3 as a backup.
+
+## The answers were right there
+
+While reviewing existing work, we came across a public sample of the source database. It overlapped part of the data. With it, we would have known the true answer for some rows.
+
+We measured the effect offline, on our own validation predictions, without ever submitting anything: about **+0.023**.
+
+It was tempting. I wasn't even eligible for prizes, since I wasn't on site at CMU. Nobody would have lost money.
+
+But the rules forbid it. And this is a result I want to be able to show without looking away. I'm also a believer: cheating, for me, is a sin, even for a rank.
+
+We left the 0.023 on the table. Reluctantly. But for real.
+
+## Reproduce it
+
+The code is public: [zoom-BT/zindi-cmu-climate-health-v05](https://github.com/zoom-BT/zindi-cmu-climate-health-v05). Without the challenge data, which you need to get from Zindi.
+
+Everything runs on CPU, as Python scripts, no GPU. In order:
+
+1. `src/train_v05_cv.py` trains the trees with repeated CV.
+2. `src/pack_features.py` prepares the features for TabPFN.
+3. `src/tabpfn_cv.py` then `src/tabpfn_predict.py` run TabPFN.
+4. `src/make_v05_blend.py` makes the 75/25 blend.
+
+The README has the commands. Watch out: two environments, with two versions of scikit-learn and pandas (`requirements-gbm.txt` and `requirements-tabpfn.txt`).
+
+| Environment | Versions |
+|---|---|
+| Trees | Python 3.13.5, lightgbm 4.7.0, xgboost 3.4.1, catboost 1.2.10, scikit-learn 1.9.1, numpy 2.5.5, pandas 3.1.1 |
+| Foundation models | tabpfn 2.2.1, tabicl 2.2.0, torch 2.5.1+cpu, scikit-learn 1.6.1, pandas 2.3.3 |
+
+## What I keep
+
+1. **A 200-row public leaderboard is a poll, not a verdict.** Work out what one row is worth before you panic.
+2. **Group your validation the way the test set is built.** Here, by village.
+3. **Be wary of a CV that flatters you.** Early stopping on the validation fold lied to me, politely.
+4. **Remove what lowers your CV, even when the challenge title says otherwise.**
+5. **Forbidden data stays forbidden, even when there's nothing to win.** Especially when there's nothing to win.
+
+The leaderboard stays provisional until 18 December 2026, during the review of winning solutions. Fingers crossed for everyone who played clean. Me included.
